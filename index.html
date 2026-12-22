@@ -5,7 +5,7 @@
 <title>شطرنج الملوك | لعبة شطرنج</title>
   <meta name="description" content="شطرنج الملوك - لعبة شطرنج ضد الحاسوب أو مع صديق">
   <meta name="keywords" content="شطرنج, شطرنج الملوك, لعبة شطرنج, chess">
-  <meta name="author" content="Bocaletto Luca"> 
+  <meta name="author" content="محمد السعيدي"> 
   <!-- Bootstrap CSS for modern and responsive design -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
   <!-- Chessboard.js CSS for the chess board and pieces (loaded from CDN) -->
@@ -15,15 +15,15 @@
 <body>
   <!-- HEADER -->
   <header>
-    <h1>Chess WebApp Single Player</h1>
-    <p>Play against the Bot – Choose your color, game time, and difficulty</p>
+    <h1>♔ شطرنج الملوك ♔</h1>
+    <p>العب ضد الحاسوب - اختر لونك، ووقت المباراة، ومستوى الصعوبة</p>
     <div id="gameStatus"></div>
   </header>
   
   <!-- CLOCKS -->
   <div id="clocks">
-    <span id="clockWhite">White: 05:00</span>
-    <span id="clockBlack">Black: 05:00</span>
+    <span id="clockWhite">الأبيض: 05:00</span>
+    <span id="clockBlack">الأسود: 05:00</span>
   </div>
   
   <!-- BOARD -->
@@ -33,12 +33,11 @@
   <div id="infoPanels" class="container">
     <div class="row">
       <div class="col-md-6">
-        <h5>Captured Pieces</h5>
+        <h5>القطع المأسورة</h5>
         <div id="capturedPieces"></div>
       </div>
       <div class="col-md-6">
-        <h5>Move History</h5>
-        <div id="moveHistory"></div>
+        <h5>سجل الحركات</h5>
       </div>
     </div>
   </div>
@@ -46,46 +45,46 @@
   <!-- CONTROLS: Color Selection, Bot Difficulty (ELO) and Game Time, Undo and Reset -->
   <div id="controls" class="container">
     <div class="mb-3">
-      <label for="playerColor" class="form-label">Choose your color:</label>
+      <label for="playerColor" class="form-label">أختر لونك:</label>
       <select id="playerColor" class="form-select w-50 mx-auto">
-        <option value="w" selected>White</option>
-        <option value="b">Black</option>
+        <option value="w" selected>الأبيض</option>
+        <option value="b">الأسود</option>
       </select>
     </div>
     <div class="mb-3">
-      <label for="botElo" class="form-label">Bot Difficulty (ELO):</label>
+      <label for="botElo" class="form-label">صعوبة الحاسوب (ELO):</label>
       <select id="botElo" class="form-select w-50 mx-auto">
-        <option value="1200">1200 (Very weak)</option>
+        <option value="1200">1200 (سهل جدا)</option>
         <option value="1400">1400</option>
         <option value="1600">1600</option>
-        <option value="1800" selected>1800 (Medium)</option>
+        <option value="1800" selected>1800 (متوسط)</option>
         <option value="2000">2000</option>
         <option value="2200">2200</option>
         <option value="2400">2400</option>
         <option value="2600">2600</option>
         <option value="2800">2800</option>
         <option value="3000">3000</option>
-        <option value="3200">3200 (Maximum)</option>
+        <option value="3200">3200 (الأقوى)</option>
       </select>
     </div>
     <div class="mb-3">
-      <label for="gameTime" class="form-label">Game Time per side:</label>
+      <label for="gameTime" class="form-label">وقت المباراة:</label>
       <select id="gameTime" class="form-select w-50 mx-auto">
-        <option value="300" selected>5 minutes</option>
-        <option value="600">10 minutes</option>
-        <option value="900">15 minutes</option>
-        <option value="1200">20 minutes</option>
+        <option value="300" selected>5 دقائق</option>
+        <option value="600">10 دقائق</option>
+        <option value="900">15 دقيقة</option>
+        <option value="1200">20 دقيقة</option>
       </select>
     </div>
     <div class="mb-3">
-      <button id="undoMove" class="btn btn-warning me-2">Undo Move</button>
-      <button id="resetGame" class="btn btn-secondary">Reset Game</button>
+      <button id="undoMove" class="btn btn-warning me-2">تراجع عن الحركة</button>
+      <button id="resetGame" class="btn btn-secondary">لعبة جديدة</button>
     </div>
   </div>
   
   <!-- FOOTER -->
   <footer>
-    <p>&copy; <?php echo date("Y"); ?> Chess WebApp by Bocaletto Luca</p>
+    <p>&copy; <?php echo date("Y"); ?> شطرنج الملوك - محمد السعيدي</p>
   </footer>
   
   <!-- JS LIBRARIES -->
