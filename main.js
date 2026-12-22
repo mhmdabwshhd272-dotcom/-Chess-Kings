@@ -31,8 +31,8 @@
         let m = Math.floor(s / 60), sec = s % 60;
         return (m < 10 ? "0" + m : m) + ":" + (sec < 10 ? "0" + sec : sec);
       }
-      $("#clockWhite").text("Bianco: " + formatTime(whiteTime));
-      $("#clockBlack").text("Nero: " + formatTime(blackTime));
+      $("#clockWhite").text("الأبيض: " + formatTime(whiteTime));
+      $("#clockBlack").text("الأسود: " + formatTime(blackTime));
     }
     
     function startClock() {
@@ -46,14 +46,14 @@
           whiteTime--;
           if (whiteTime < 0) {
             stopClock();
-            alert("Tempo esaurito per Bianco. Bot vince!");
+            alert("انتهى وقت الأبيض! الحاسوب فاز!");
             return;
           }
         } else {
           blackTime--;
           if (blackTime < 0) {
             stopClock();
-            alert("Tempo esaurito per Nero. Tu vinci!");
+            alert("انتهى وقت الأسود! أنت فزت!");
             return;
           }
         }
@@ -78,7 +78,7 @@
     function getWinnerName() {
       // Quando c'è checkmate, game.turn() è il colore perdente. Quindi il vincitore è l'opposto.
       const winningColor = (game.turn() === "w") ? "b" : "w";
-      return (winningColor === playerColor) ? "Tu" : "Bot";
+      return (winningColor === playerColor) ? "أنت" : "الحاسوب";
     }
     
     ////////////////////////////////
@@ -86,7 +86,7 @@
     ////////////////////////////////
     function updateMoveHistory() {
       let history = game.history({ verbose: true });
-      let historyHtml = "<table class='table table-bordered'><thead><tr><th>Mossa</th><th>Bianco</th><th>Bot</th></tr></thead><tbody>";
+      let historyHtml = "<table class='table table-bordered'><thead><tr><th>الحركة</th><th>الابيض</th><th>الحاسوب</th></tr></thead><tbody>";
       for (let i = 0; i < history.length; i += 2) {
         let moveNumber = (i / 2) + 1;
         let whiteMoveObj = history[i];
@@ -131,20 +131,20 @@
       });
       
       $("#capturedPieces").html(
-        "<strong>Bianco ha catturato:</strong> " + blackCapsHTML + " (Totale: " + blackScore + ")<br>" +
-        "<strong>Bot ha catturato:</strong> " + whiteCapsHTML + " (Totale: " + whiteScore + ")"
+        "<strong>الابيض أسر:</strong> " + blackCapsHTML + " (المجموع: " + blackScore + ")<br>" +
+        "<strong>الحاسوب أسر:</strong> " + whiteCapsHTML + " (المجموع: " + whiteScore + ")"
       );
     }
     
     function updateStatus() {
       let statusText = "";
       if (game.turn() === "w") {
-        statusText = "Turno: Bianco";
+        statusText = "دور: الأبيض";
       } else {
-        statusText = "Turno: Bot (Nero)";
+        statusText = "دور: الحاسوب";
       }
       if (game.in_check()){
-        statusText += " – Scacco al Re!";
+        statusText += " – كش ملك!";
       }
       $("#gameStatus").text(statusText);
     }
@@ -208,11 +208,11 @@
       }
       
       if (game.game_over()){
-        let msg = "Partita terminata: ";
+        let msg = "أنتهت المبارات: ";
         if (game.in_checkmate()) {
-          msg += getWinnerName() + " ha vinto per scacco mate!";
+          msg += getWinnerName() + " فاز بكش مات!";
         } else {
-          msg += "Patta!";
+          msg += "تعادل!";
         }
         setTimeout(() => { alert(msg); }, 200);
       }
@@ -326,8 +326,8 @@
         let m = Math.floor(s / 60), sec = s % 60;
         return (m < 10 ? "0" + m : m) + ":" + (sec < 10 ? "0" + sec : sec);
       }
-      $("#clockWhite").text("Bianco: " + formatTime(whiteTime));
-      $("#clockBlack").text("Nero: " + formatTime(blackTime));
+      $("#clockWhite").text("الأبيض: " + formatTime(whiteTime));
+      $("#clockBlack").text("الأسود: " + formatTime(blackTime));
     }
     
     function startClock() {
@@ -341,14 +341,14 @@
           whiteTime--;
           if (whiteTime < 0) {
             stopClock();
-            alert("Tempo esaurito per Bianco. Bot vince!");
+            alert(" انتهى وقت الأبيض! الحاسوب فاز!");
             return;
           }
         } else {
           blackTime--;
           if (blackTime < 0) {
             stopClock();
-            alert("Tempo esaurito per Nero. Tu vinci!");
+            alert("انتهى وقت الأسود! أنت فزت!");
             return;
           }
         }
@@ -372,5 +372,5 @@
     ////////////////////////////////
     function getWinnerName() {
       const winningColor = (game.turn() === "w" ? "b" : "w");
-      return (winningColor === playerColor) ? "Tu" : "Bot";
+      return (winningColor === playerColor) ? "أنت" : "الحاسوب";
     }
